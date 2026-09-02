@@ -5,6 +5,7 @@
  * @author Mr. G
  * @version August 22, 2017
  */
+@SuppressWarnings("rawtypes")
 public class ArrayStackTest extends StackTest
 {
     public static void main(String [] args)

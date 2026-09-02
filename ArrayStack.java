@@ -11,54 +11,103 @@ public class ArrayStack<T> implements StackInterface<T>
     private int size;
     private T[] stack;
 
+    @SuppressWarnings("unchecked")
     public ArrayStack()
     {
         // cannot create a generic array object, so has to be cast
         // from an Object back into the generic in order to compile
         stack = (T[]) new Object[1];
+        size = 0;
     }
 
     // returns the logical size of the stack
     public int size()    
     {
-        return -1;
+        return size;
     }
 
     // tests if this stack is empty
     public boolean empty()
     {
-        return false;
+        return size == 0;
     }
 
     // looks at the object at the top of this stack
     // without removing it from the stack
     public T peek()
     {
-        return null;
+        if(empty()) {
+            throw new StackUnderflowException();
+        }
+        return stack[size - 1];
     }
 
     // removes the object at the top of this stack 
     // and returns that object as the value of this function
     public T pop()
     {
-        return null;
+        if(empty()) {
+            throw new StackUnderflowException();
+        }
+        T temp = stack[size - 1];
+        stack[size - 1] = null;
+        size--;
+        checkSize();
+        return temp;
     }
 
     // pushes an item onto the top of this stack
     public T push(T item)
     {
-        return null;
+        checkSize();
+        stack[size] = item;
+        size++;
+        return item;
     }
 
     // removes all of the elements from this stack
     public void clear()
     {
+        for(int i = 0; i < size; i++) {
+            stack[i] = null;
+        }
+        size = 0;
     }
 
     // returns the 1 based position where an object is on this stack
     // note: when the method ends, the stack is the same as it was at the start
     public int search(Object o)
     {
-        return -2;
+        for(int i = size - 1; i >= 0; i--) {
+            if(stack[i].equals(o)) {
+                return size - i;
+            }
+        }
+        return -1;
+    }
+
+    @SuppressWarnings("unchecked")
+    private void checkSize() {
+        T[] temp;
+        if(size == stack.length) {
+            temp = (T[]) new Object[size];
+            for(int i = 0; i < size; i++) {
+                temp[i] = stack[i];
+            }
+            stack = (T[]) new Object[size * 2];
+            for(int i = 0; i < size; i++) {
+                stack[i] = temp[i];
+            }
+        }
+        if(size < stack.length/4) {
+            temp = (T[]) new Object[stack.length];
+            for(int i = 0; i < size; i++) {
+                temp[i] = stack[i];
+            }
+            stack = (T[]) new Object[stack.length / 2];
+            for(int i = 0; i < size; i++) {
+                stack[i] = temp[i];
+            }
+        }
     }
 }
