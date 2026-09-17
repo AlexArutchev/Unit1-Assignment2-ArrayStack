@@ -83,8 +83,8 @@ public abstract class StackTest<T>
         {
             if(type.equals("ArrayStack"))
                 stack = new ArrayStack<Integer>();
-            //else
-                //stack = new LinkedStack<Integer>();
+            else
+                stack = new LinkedStack<Integer>();
             c = Class.forName(type);
         }
         catch(ClassNotFoundException e)
